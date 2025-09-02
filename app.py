@@ -41,13 +41,23 @@ API_KEYS = {
     "INTASEND_SECRET": os.getenv("INTASEND_SECRET_KEY"),
 }
 
+# DB_CONFIG = {
+#     "host": os.getenv("DB_HOST", "localhost"),
+#     "user": os.getenv("DB_USER", "formatter_user"),
+#     "password": os.getenv("DB_PASS", "strongpassword123"),
+#     "database": os.getenv("DB_NAME", "assignment_formatter_db"),
+#     "autocommit": True,
+#     "ssl_disabled": True # Disable SSL for local development
+
 DB_CONFIG = {
-    "host": os.getenv("DB_HOST", "localhost"),
-    "user": os.getenv("DB_USER", "formatter_user"),
-    "password": os.getenv("DB_PASS", "strongpassword123"),
-    "database": os.getenv("DB_NAME", "assignment_formatter_db"),
+    "host": os.getenv("DB_HOST", "127.0.0.1"),
+    "user": os.getenv("DB_USER", "root"),
+    "password": os.getenv("DB_PASSWORD", ""),
+    "database": os.getenv("DB_NAME", "railway"),
+    "port": int(os.getenv("DB_PORT", "3306")),
     "autocommit": True,
-    "ssl_disabled": True # Disable SSL for local development
+    "ssl_disabled": True  # Disable SSL locally; on Railway/Render leave it False if required
+
 }
 
 def get_db_conn():
